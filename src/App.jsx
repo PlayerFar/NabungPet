@@ -1,7 +1,6 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import Footnav from "./footnav"
+import Field from "./field"
 import './App.css'
 
 function App() {
@@ -10,31 +9,28 @@ function App() {
   return (
     <>
       <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
+        
+        <Field />
+
         <div>
-          <h1 className="text-3xl font-bold underline italic">Get started</h1>
+          <h1 className="text-3xl font-bold underline italic">NabungPet</h1>
           <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
+            Welcome back, let's make our future from now!
           </p>
+          <h2>Your Streak: 1000 🔥</h2>
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
+        <div className="px-20 bg-blue-100">
+          <a href="#" className='text-1xl font-bold underline'>Daily Mission</a>
+          <ul>
+            <li>Makan Baso</li>
+            <li>Workout</li>
+            <li>Nabung</li>
+          </ul>
+        </div>
       </section>
 
       <div className="ticks"></div>
-
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+      <Footnav />
     </>
   )
 }
