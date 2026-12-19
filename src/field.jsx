@@ -1,8 +1,25 @@
+import { useState } from 'react'
 import bgMorning from './assets/bg-morning.jpg'
+import bgAfternoon from './assets/bg-afternoon.jpg'
+import bgNight from './assets/bg-night.jpg'
+
+function ChangeBg() {
+    const userDate = new Date()
+    const userHour = userDate.getHours();
+
+    if (userHour >= 6 && userHour < 15) {
+        return bgMorning;
+    } else if (userHour >= 15  && userHour < 18) {
+        return bgAfternoon;
+    } else {
+        return bgNight;
+    };
+}
 
 export default function Field() {
+
     return (
-    <div className="w-full bg-cover bg-[center_90%] h-[62.5dvh] mb-0 rounded xl" style={{backgroundImage: `url(${bgMorning})`}}>
+    <div className="w-full bg-cover bg-[center_90%] h-[62.5dvh] mb-0 rounded xl" style={{backgroundImage: `url(${ChangeBg()})`}}>
         <h1 className="text-3xl font-semibold text-white font-mono pt-4">Networth: 2 Milyar</h1>
     </div>
     )
