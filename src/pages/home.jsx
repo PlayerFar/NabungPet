@@ -1,5 +1,7 @@
-import Field from "./field"
-import Footnav from "./footnav"
+/*Main page*/
+
+import Field from "../components/field"
+import Footnav from "../components/footnav"
 
 export default function HomePage() {
     return (
@@ -9,7 +11,7 @@ export default function HomePage() {
                     <Field />
             
                     <div>
-                      <h1 className="text-3xl font-bold underline italic">NabungPet</h1>
+                      <h1 className="text-3xl font-bold underline italic">AlRaven</h1>
                       <p>
                         Welcome back, let's make our future from now!
                       </p>

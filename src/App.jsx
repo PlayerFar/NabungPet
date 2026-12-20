@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
-import Footnav from "./footnav"
-import Mission from './mission'
-import HomePage from './home'
+import Footnav from "./components/footnav"
+import Mission from './pages/mission'
+import HomePage from './pages/home'
+import Question from './pages/question'
 import './App.css'
 
 function App() {
@@ -16,6 +17,7 @@ function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/mission" element={<Mission />} />
+          <Route path="/questions" element={<Question />} />
         </Routes>
       </BrowserRouter>
     </>

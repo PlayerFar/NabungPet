@@ -1,4 +1,4 @@
-
+/*Components for fixed position footer, for navigation to other pages*/
 import { Link } from 'react-router-dom';
 
 export default function Footnav() {

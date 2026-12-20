@@ -1,3 +1,4 @@
+/*Mission page*/
 import React from 'react';
 
 export default function Mission() {

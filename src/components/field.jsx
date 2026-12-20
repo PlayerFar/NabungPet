@@ -1,8 +1,10 @@
 import { useState } from 'react'
-import bgMorning from './assets/bg-morning.jpg'
-import bgAfternoon from './assets/bg-afternoon.jpg'
-import bgNight from './assets/bg-night.jpg'
+import bgMorning from './../assets/bg-morning.jpg'
+import bgAfternoon from './../assets/bg-afternoon.jpg'
+import bgNight from './../assets/bg-night.jpg'
 
+
+/*Function for changing background based on time*/
 function ChangeBg() {
     const userDate = new Date()
     const userHour = userDate.getHours();
