@@ -4,6 +4,8 @@ import Footnav from "./components/footnav"
 import Mission from './pages/mission'
 import HomePage from './pages/home'
 import Question from './pages/question'
+import Account from './pages/account'
+import Rewards from './pages/rewards'
 import './App.css'
 
 function App() {
@@ -18,6 +20,8 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/mission" element={<Mission />} />
           <Route path="/questions" element={<Question />} />
+          <Route path="/rewards" element={<Rewards />} />
+          <Route path="/account" element={<Account />} />
         </Routes>
       </BrowserRouter>
     </>

@@ -1,3 +1,7 @@
+/* Questions Pages
+ active just when users do a register account or first login
+*/
+
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
