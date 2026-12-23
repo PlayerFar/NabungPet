@@ -6,6 +6,7 @@ import HomePage from './pages/home'
 import Question from './pages/question'
 import Account from './pages/account'
 import Rewards from './pages/rewards'
+import Streak from './components/streak'
 import './App.css'
 
 function App() {
@@ -22,6 +23,7 @@ function App() {
           <Route path="/questions" element={<Question />} />
           <Route path="/rewards" element={<Rewards />} />
           <Route path="/account" element={<Account />} />
+          <Route path="/test" element={<Streak />} />
         </Routes>
       </BrowserRouter>
     </>
