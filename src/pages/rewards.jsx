@@ -26,7 +26,7 @@ function PetStat({ name, value, color }) {
 export default function Rewards() {
   return (
     <div className="w-full min-h-dvh bg-gray-100 pb-24">
-      <h1 className="text-3xl font-bold underline italic">Stats</h1>
+      <h1 className=" font-display text-3xl font-bold">Stats</h1>
 
       <main className="w-full max-w-5xl mx-auto p-4 md:p-8 grid gap-4 md:grid-cols-3 md:gap-6">
         <section className="md:col-span-2 bg-white rounded-2xl shadow-sm p-5 md:p-8 flex flex-col items-center gap-4">

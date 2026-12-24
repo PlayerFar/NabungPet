@@ -43,25 +43,23 @@ export default function Auth() {
         <>
         <div className="bg-gray-100 sm:p-20 sm:m-3 lg:p-15 lg:m-20">
             <form onSubmit={handleSubmit} className="flex flex-col align-center justify-center bg-white rounded-xl m-5">
-                <h1 className="text-blue-400 m-2 p-2 text-2xl font-bold transition-all duration-300">{(isLogin === true) ? "Welcome Back!" : "Hello Richy"}</h1>
+                <h1 className="text-blue-400 m-2 p-2 text-2xl font-bold font-display transition-all duration-300">{(isLogin === true) ? "Welcome Back!" : "Hello Richy"}</h1>
                 <input type="text" name="username" value={formData.username} onChange={handleChange}
-                 placeholder="Insert your username" className="m-5 p-2 mt-0 rounded-xl bg-gray-50 border border-gray-300"></input> 
+                 placeholder="Username" className="m-5 p-2 mt-0 font-display rounded-xl bg-gray-50 border border-gray-300"></input> 
                 <input type="email" name="email" value={formData.email} onChange={handleChange}
-                 placeholder="Insert your E-Mail" className="m-5 p-2 mt-0 rounded-xl bg-gray-50 border border-gray-300"></input> 
+                 placeholder="E-Mail" className="m-5 p-2 mt-0 font-display rounded-xl bg-gray-50 border border-gray-300"></input> 
                 <input type="password" name="password" value={formData.password} onChange={handleChange}
-                 placeholder="Enter Password" className="m-5 p-2 mt-0 rounded-xl bg-gray-50 border border-gray-300"></input>
-
-                {/* Animated Repeat Password field */}
+                 placeholder="Password" className="m-5 p-2 mt-0 font-display rounded-xl bg-gray-50 border border-gray-300"></input>
                 <div className={`grid transition-all duration-300 ease-in-out ${!isLogin ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
                     <div className="overflow-hidden">
                         <input type="password" name="repeatPwd" placeholder="Repeat Password" value={formData.repeatPwd} onChange={handleChange}
-                         className="w-[calc(100%-2.5rem)] m-5 p-2 mt-0 rounded-xl bg-gray-50 border border-gray-300"></input>
+                         className="w-[calc(100%-2.5rem)] m-5 p-2 mt-0 font-display rounded-xl bg-gray-50 border border-gray-300"></input>
                     </div>
                 </div>
 
-                <button className="bg-blue-400 hover:bg-blue-500 text-white font-bold w-1/2 md:w-1/2 lg:w-1/3 mx-auto p-2 mb-10 rounded-xl shadow-xl transition-all duration-300">{(isLogin === true) ? "Login" : "Register"}</button>
+                <button className="bg-blue-400 hover:bg-blue-500 text-white font-display font-bold w-1/2 md:w-1/2 lg:w-1/3 mx-auto p-2 mb-10 rounded-xl shadow-xl transition-all duration-300">{(isLogin === true) ? "Login" : "Register"}</button>
 
-                {(isLogin === true) ? <p>I dind't have account, <button type="button" onClick={ChangeForm} className="text-blue-400">Register</button></p> : <p>I'd have an account, <button type="button" onClick={ChangeForm} className="text-blue-400">Login</button></p>}
+                {(isLogin === true) ? <p className="font-display">I dind't have account, <button type="button" onClick={ChangeForm} className="text-blue-400">Register</button></p> : <p className="font-display">I'd have an account, <button type="button" onClick={ChangeForm} className="text-blue-400">Login</button></p>}
             </form>
 
         </div>

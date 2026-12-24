@@ -4,7 +4,7 @@ import React from 'react';
 export default function Mission() {
     return (
         <>
-            <h1 className="text-3xl font-bold underline italic">Today Mission</h1>
+            <h1 className="text-3xl font-bold font-display">Today Mission</h1>
             <div className='bg-blue-50 px-2 py-2'>
                 <ul>
                     <form className='block'>

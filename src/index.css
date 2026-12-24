@@ -96,8 +96,20 @@ code {
   background: var(--code-bg);
 }
 
+@layer base {
+  p {
+    font-family: var(--font-display);
+  }
+
+  h2 {
+    font-family: var(--font-sans);
+  }
+}
+
 @theme {
   --animate-chart-in: chartIn 0.8s ease-out;
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Quicksand", ui-sans-serif, system-ui, sans-serif;
 
   @keyframes chartIn {
     0% {
