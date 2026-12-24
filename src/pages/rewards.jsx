@@ -40,7 +40,7 @@ export default function Rewards() {
 
         <section className="grid grid-cols-2 gap-4 md:grid-cols-1 md:gap-6">
           <div className="bg-white rounded-2xl shadow-sm p-4 md:p-6">
-            <strong className="text-2xl md:text-4xl">16 Hari</strong>
+            <strong className="text-2xl md:text-4xl font-display font-bold">16 Hari</strong>
             <p className="text-sm md:text-lg text-gray-500">Total: 2.000.000</p>
           </div>
           <div className="bg-white rounded-2xl shadow-sm p-4 md:p-6">
