@@ -1,36 +1,33 @@
 import { useState } from 'react'
-import Footnav from "./footnav"
-import Field from "./field"
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
+import Footnav from "./components/footnav"
+import Mission from './pages/mission'
+import HomePage from './pages/home'
+import Question from './pages/question'
+import Account from './pages/account'
+import Rewards from './pages/rewards'
+import Streak from './components/streak'
+import Auth from './pages/auth'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
 
   return (
     <>
-      <section id="center">
-        
-        <Field />
+      <BrowserRouter>
 
-        <div>
-          <h1 className="text-3xl font-bold underline italic">NabungPet</h1>
-          <p>
-            Welcome back, let's make our future from now!
-          </p>
-          <h2>Your Streak: 1000 🔥</h2>
-        </div>
-        <div className="px-20 bg-blue-100">
-          <a href="#" className='text-1xl font-bold underline'>Daily Mission</a>
-          <ul>
-            <li>Makan Baso</li>
-            <li>Workout</li>
-            <li>Nabung</li>
-          </ul>
-        </div>
-      </section>
+        <Footnav />
 
-      <div className="ticks"></div>
-      <Footnav />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/mission" element={<Mission />} />
+          <Route path="/questions" element={<Question />} />
+          <Route path="/rewards" element={<Rewards />} />
+          <Route path="/account" element={<Account />} />
+          <Route path="/test" element={<Streak />} />
+          <Route path="/auth" element={<Auth />} />
+        </Routes>
+      </BrowserRouter>
     </>
   )
 }
