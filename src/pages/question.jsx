@@ -54,7 +54,7 @@ export default function Question() {
 
             <div className="w-full max-w-md mb-10">
                 <button onClick={nextQuestion}
-                className="font-display w-full bg-blue-400 hover:bg-blue-500 active:scale-[0.98] text-white font-semibold text-lg py-4 rounded-xl shadow-lg shadow-blue-600/20 transition-all duration-200">
+                className="font-display w-full bg-[#38bef8] hover:bg-blue-500 active:scale-[0.98] text-white font-semibold text-lg py-4 rounded-xl shadow-lg shadow-blue-600/20 transition-all duration-200">
                     {currentQuestion === questions.length - 1 ? "Finish" : "Continue"}
                 </button>
             </div>
