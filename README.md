@@ -1,16 +1,57 @@
-# React + Vite
+NabungPet
+Nabung Pet adalah aplikasi menabung interaktif yang menggunakan hewan peliharaan virtual sebagai bentuk apresiasi dan motivasi kepada pengguna.
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Deskripsi:
+Nabung Pet memberikan tampilan interaktif yang berubah sesuai aktivitas menabung pengguna. Ketika pengguna berhasil menabung, aplikasi akan memperbarui jumlah saldo, progres target tabungan, serta memberikan respons berupa ekspresi atau perkembangan pet.
+Deklaratif: Nabung Pet memberikan tampilan interaktif yang berubah sesuai aktivitas menabung pengguna. Ketika pengguna berhasil menabung, aplikasi akan memperbarui jumlah saldo, progres target tabungan, serta memberikan respons berupa ekspresi atau perkembangan pet.
+Berbasis Komponen: Nabung Pet memiliki beberapa fitur, seperti halaman utama, profil pet, saldo tabungan, target tabungan, riwayat transaksi, dan sistem apresiasi. Setiap fitur memiliki fungsi masing-masing untuk memberikan pengalaman menabung yang lebih menarik.
+Interaktif: Nabung Pet memberikan pengalaman menabung yang menyenangkan melalui peliharaan virtual. Semakin konsisten pengguna menabung, semakin berkembang pula peliharaan yang dimiliki sebagai bentuk penghargaan atas pencapaian pengguna.
+Tujuan utama: Membantu pengguna membangun kebiasaan menabung secara konsisten melalui pendekatan interaktif dengan hewan peliharaan virtual.
 
-Currently, two official plugins are available:
+Framework:
+- ExpressJS
+- TailwindCSS
+- React
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+BuildTool:
+- ViteJS
 
-## React Compiler
+Database:
+- Supabase
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Runtime:
+ • Node. Js
 
-## Expanding the Oxlint configuration
+Authentication:
+ • Supabase Auth
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Version Control: 
+ • GiftHub
+ • Git
+
+API Testing:
+ • Postman
+
+Contributions:
+Pengembangan Nabung Pet bertujuan untuk menciptakan aplikasi menabung yang lebih menarik dan interaktif. Pengembangan dapat dilakukan melalui penambahan fitur, peningkatan desain, serta penyempurnaan sistem apresiasi pet.
+Pengembangan selanjutnya:
+* Menambahkan pilihan jenis pet.
+* Mengembangkan animasi dan ekspresi pet.
+* Menambahkan sistem pencapaian menabung.
+* Mengembangkan fitur target dan riwayat tabungan.
+* Meningkatkan keamanan data pengguna.
+
+
+Help:
+Jika mengalami kendala saat menggunakan Nabung Pet, berikut beberapa solusi yang dapat dilakukan:
+•	Website tidak terbuka: Periksa koneksi internet.
+•	Tidak bisa login: Periksa kembali email dan kata sandi.
+•	Saldo tidak berubah: Periksa proses pencatatan tabungan.
+•	Pet tidak berkembang: Pastikan aktivitas menabung berhasil tersimpan.
+•	Website lambat: Muat ulang halaman atau bersihkan cache browser.
+
+Authors:
+Farid Naufal (IG: @farmyu)
+Nabil Muhhammad (IG: @kingkubil_21)
+Rajwa Daniswara (IG: )
+Davin Raisya (IG: )
