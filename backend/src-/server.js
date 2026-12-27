@@ -1,28 +1,39 @@
+
 const express = require("express");
 const cors = require("cors");
 
+// panggil semua routes
+const authRoutes = require("./routes/auth");
+const savingsRoutes = require("./routes/savings");
+
+// siapin aplikasi
 const app = express();
 const PORT = 3000;
 
+// Atur izin akses dari frontend
 app.use(cors({
-  origin: [
-    "http://localhost:5173",
-    "http://192.168.1.13:5173"
-  ]
+    origin: [
+        "http://localhost:5173",
+        "http://192.168.1.13:5173"
+    ]
 }));
+
 app.use(express.json());
-const authRoutes = require("./routes/auth");
 
+// API connect
 app.use("/api/auth", authRoutes);
+app.use("/api/savings", savingsRoutes);
 
+// cek backend
 app.get("/", (req, res) => {
-  res.json({
-    project: "NabungPet",
-    message: "Backend berhasil dijalankan!",
-    status: "OK"
-  });
+    res.json({
+        project: "NabungPet",
+        message: "Backend berhasil dijalankan!",
+        status: "OK"
+    });
 });
 
+// run server
 app.listen(PORT, () => {
-  console.log(`Server berjalan di http://localhost:${PORT}`);
+    console.log(`Server berjalan di http://localhost:${PORT}`);
 });
