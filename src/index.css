@@ -52,9 +52,6 @@
   }
 }
 
-body {
-  margin: 0;
-}
 
 #root {
   width: 1126px;
@@ -94,6 +91,31 @@ code {
   line-height: 135%;
   padding: 4px 8px;
   background: var(--code-bg);
+}
+
+/*For Accordion List (Saving History)*/
+
+
+.accordion {
+  list-style: none;
+  padding: 0;
+}
+
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 20px;
+  opacity: 0;
+  transition:
+    max-height 0.5s ease,
+    padding 0.5s ease,
+    opacity 0.3s ease;
+}
+
+.accordion-content.active {
+  max-height: 400px;
+  padding: 10px 20px 20px;
+  opacity: 1;
 }
 
 @layer base {

@@ -2,7 +2,7 @@ import { useState } from "react"
 
 export default function Auth() {
 
-    const [isLogin, setIsLogin] = useState(true);
+    const [isLogin, setIsLogin] = useState(false);
 
     function ChangeForm() {
         setIsLogin(!isLogin);
@@ -41,9 +41,9 @@ export default function Auth() {
 
     return (
         <>
-        <div className="bg-gray-100 sm:p-20 sm:m-3 lg:p-15 lg:m-20">
+        <div className="bg-slate-50 sm:p-20 sm:m-3 lg:p-15 lg:m-20">
             <form onSubmit={handleSubmit} className="flex flex-col align-center justify-center bg-white rounded-xl m-5">
-                <h1 className="text-[#537d8d] m-2 p-2 text-2xl font-bold font-display transition-all duration-300">{(isLogin === true) ? "Welcome Back!" : "Hello Richy"}</h1>
+                <h1 className="text-[#537d8d] m-2 p-2 text-3xl font-bold font-display transition-all duration-300">{(isLogin === true) ? "Welcome Back!" : "Hello Richy"}</h1>
                 <div className={`grid transition-all duration-300 ease-in-out ${!isLogin ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
                     <div className="overflow-hidden">
                         <input type="text" name="username" placeholder="Username" value={formData.username} onChange={handleChange}

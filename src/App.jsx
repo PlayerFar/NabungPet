@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Link, useLocation } from 'react-router-dom'
 import Footnav from "./components/footnav"
 import Mission from './pages/mission'
 import HomePage from './pages/home'
@@ -8,26 +8,45 @@ import Account from './pages/account'
 import Rewards from './pages/rewards'
 import Streak from './components/streak'
 import Auth from './pages/auth'
+import Welcome from './pages/welcome'
+import History from './pages/history'
+import Savings from './pages/savings'
 import './App.css'
 
-function App() {
+function AppContents() {
+
+  const location = useLocation();
+
+  const hidFootNav = ["/auth","/questions","/test","/welcome"]
+  const footNavHidden = hidFootNav.includes(location.pathname);
 
   return (
     <>
-      <BrowserRouter>
 
-        <Footnav />
+        {!footNavHidden && <Footnav />}
 
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/welcome" element={<Welcome />} />
           <Route path="/mission" element={<Mission />} />
           <Route path="/questions" element={<Question />} />
           <Route path="/rewards" element={<Rewards />} />
           <Route path="/account" element={<Account />} />
           <Route path="/test" element={<Streak />} />
           <Route path="/auth" element={<Auth />} />
+          <Route path="/savings" element={<Savings />} />
+          <Route path="/savings/history" element={<History />} />
         </Routes>
-      </BrowserRouter>
+    </>
+  )
+}
+
+function App() {
+  return (
+    <>
+        <BrowserRouter>
+          <AppContents />
+        </BrowserRouter>
     </>
   )
 }

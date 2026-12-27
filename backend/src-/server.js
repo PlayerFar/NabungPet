@@ -10,7 +10,7 @@ const savingsRoutes = require("./routes/savings");
 const app = express();
 const PORT = 3000;
 
-// Atur izin akses dari frontend
+// atur izin akses dari frontend
 app.use(cors({
     origin: [
         "http://localhost:5173",
@@ -20,7 +20,7 @@ app.use(cors({
 
 app.use(express.json());
 
-// API connect
+// hubungkan semua API
 app.use("/api/auth", authRoutes);
 app.use("/api/savings", savingsRoutes);
 
@@ -33,7 +33,7 @@ app.get("/", (req, res) => {
     });
 });
 
-// run server
+// jalankan server
 app.listen(PORT, () => {
     console.log(`Server berjalan di http://localhost:${PORT}`);
 });
