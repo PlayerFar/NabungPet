@@ -7,7 +7,7 @@ export default function Welcome() {
             <div className="font-display flex flex-col items-center bg-white m-10 p-10">
                 <img src={Pet} className="rounded-xl justify-center w-24 h-24 object-contain hover:scale-105 transition-transform duration-300"/>
                 <h1 className="text-3xl font-bold text-[#537D8D]">NabungPet</h1>
-                <p className="">A Digital Pet Software for increasing user habits of savings</p>
+                <p className="">A Digital Pet Software for improving user habits of savings</p>
                 
             </div>
             <footer className="font-display flex flex-col bg-white m-10 p-10">

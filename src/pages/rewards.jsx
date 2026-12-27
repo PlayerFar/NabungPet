@@ -4,7 +4,8 @@
 
 import Pet0 from "./../assets/pet0.png"
 
-function PetStat({ name, value, color }) {
+export function PetStat({ name, value, color }) {
+  {/*NEED BACKEND CONNECT */}
     return (
         <div className="w-full">
             <div className="flex justify-between mb-1">

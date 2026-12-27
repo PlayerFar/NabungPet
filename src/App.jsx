@@ -9,6 +9,8 @@ import Rewards from './pages/rewards'
 import Streak from './components/streak'
 import Auth from './pages/auth'
 import Welcome from './pages/welcome'
+import History from './pages/history'
+import Savings from './pages/savings'
 import './App.css'
 
 function AppContents() {
@@ -32,6 +34,8 @@ function AppContents() {
           <Route path="/account" element={<Account />} />
           <Route path="/test" element={<Streak />} />
           <Route path="/auth" element={<Auth />} />
+          <Route path="/savings" element={<Savings />} />
+          <Route path="/savings/history" element={<History />} />
         </Routes>
     </>
   )

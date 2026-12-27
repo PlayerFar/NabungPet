@@ -11,7 +11,7 @@ export default function HomePage() {
                     <Field />
             
                     <div>
-                      <h1 className="text-3xl font-bold font-display">AlRaven</h1>
+                      <h1 className="text-3xl font-bold font-display">NabungPet</h1>
                       <p>
                         Welcome back, let's make our future from now!
                       </p>
