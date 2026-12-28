@@ -1,28 +1,41 @@
-/*Components for fixed position footer, for navigation to other pages*/
-import { Link } from 'react-router-dom';
+/* Fixed footer navigation */
+import { NavLink } from "react-router-dom";
+import { House, Target, PiggyBank, Gift, User } from "lucide-react";
+
+const items = [
+  { to: "/", label: "Home", icon: House },
+  { to: "/mission", label: "Quest", icon: Target },
+  { to: "/savings", label: "Saving", icon: PiggyBank, main: true },
+  { to: "/rewards", label: "Rewards", icon: Gift },
+  { to: "/account", label: "Account", icon: User },
+];
 
 export default function Footnav() {
-return (
-    <>
-  <nav className="fixed bottom-0 left-0 right-0 z-50 bg-white border-t">
-  <ul className="flex w-full max-w-2xl mx-auto items-end justify-between sm:justify-center px-2">
-    <li className="-mb-px mr-1">
-      <Link to="/" className="bg-white inline-block py-2 px-1 pl-3 sm:px-4 text-blue-500 hover:sm:px-4 text-blue-800 hover:bg-gray-200 text-xs font-semibold font-display">Home</Link>
-    </li>
-    <li className="mr-1">
-      <Link to="/mission" className="bg-white inline-block py-2 px-1 sm:px-4 text-blue-500 hover:sm:px-4 text-blue-800 hover:bg-gray-200 text-xs font-semibold font-display">Quest</Link>
-    </li>
-    <li className="mr-1">
-      <Link to="/savings" className="bg-blue-300 hover:bg-blue-400 inline-block border-l border-t border-r rounded-t-xl py-2 px-3 sm:px-4 text-white text-xs font-semibold font-display">Saving</Link>
-    </li>
-    <li className="mr-1">
-      <Link to="/rewards" className="bg-white inline-block py-2 px-1 sm:px-4 text-blue-500 hover:sm:px-4 text-blue-800 hover:bg-gray-200 text-xs font-semibold font-display">Rewards</Link>
-    </li>
-    <li className="mr-1">
-      <Link to="/account" className="bg-white inline-block py-2 px-1 sm:px-4 text-blue-500 hover:sm:px-4 text-blue-800 hover:bg-gray-200 text-xs font-semibold font-display">Account</Link>
-    </li>
-  </ul>
-  </nav>
-    </> 
-    )
+  return (
+    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-white border-t pb-[env(safe-area-inset-bottom)]">
+      <ul className="flex w-full max-w-2xl mx-auto items-center justify-around px-2">
+        {items.map(({ to, label, icon: Icon, main }) => (
+          <li key={to}>
+            <NavLink
+              to={to}
+              end={to === "/"}
+              aria-label={label}
+              title={label}
+              className={({ isActive }) =>
+                main
+                  ? `-mt-5 flex w-14 h-14 items-center justify-center rounded-full border-4 border-white text-white shadow-md ${
+                      isActive ? "bg-[#537D8D]" : "bg-blue-300"
+                    }`
+                  : `flex w-12 h-12 items-center justify-center rounded-xl ${
+                      isActive ? "text-[#537D8D] bg-gray-100" : "text-gray-400"
+                    }`
+              }
+            >
+              <Icon aria-hidden="true" className={main ? "w-7 h-7" : "w-6 h-6"} />
+            </NavLink>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
 }
