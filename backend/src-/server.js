@@ -5,6 +5,7 @@ const cors = require("cors");
 // panggil semua routes
 const authRoutes = require("./routes/auth");
 const savingsRoutes = require("./routes/savings");
+const expensesRoutes = require("./routes/expenses");
 
 // siapin aplikasi
 const app = express();
@@ -23,6 +24,7 @@ app.use(express.json());
 // hubungkan semua API
 app.use("/api/auth", authRoutes);
 app.use("/api/savings", savingsRoutes);
+app.use("/api/expenses", expensesRoutes);
 
 // cek backend
 app.get("/", (req, res) => {

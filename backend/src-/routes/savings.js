@@ -59,9 +59,10 @@ router.post("/", authMiddleware, async (req, res) => {
             .from("savings")
            .insert({
                user_id: req.user.id,
+               name,
                target_amount,
                amount: 0
-           })
+            })
             .select()
             .single();
 
