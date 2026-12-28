@@ -53,27 +53,32 @@ export default function Savings() {
 
   return (
     <>
-    <section className="pt-5 flex flex-row gap-3 sm:gap-4 p-3 sm:p-4 w-full max-w-4xl mx-auto font-display items-stretch">
+
+    <header className="bg-white w-full max-w-4xl mx-auto px-4 pt-4">
+      <h1 className="font-display text-2xl font-bold text-[#537D8D]">Savings</h1>
+    </header>
+
+    <section className="bg-white pt-5 flex flex-row gap-3 sm:gap-4 p-3 sm:p-4 w-full max-w-4xl mx-auto font-display items-stretch">
             <button
         type="button"
         onClick={() => fileInput.current.click()}
         disabled={scanning}
-        className="flex-1 flex items-center justify-center rounded-xl p-4 sm:p-6 min-h-40 sm:min-h-48 bg-[#38bef8] hover:bg-blue-500 active:scale-95 transition-all duration-200 cursor-pointer disabled:opacity-60 disabled:cursor-wait shadow-md hover:shadow-lg select-none"
+        className="flex-1 flex items-center justify-center rounded-xl text-[20px] font-display p-4 sm:p-6 min-h-40 sm:min-h-48 bg-[#38bef8] hover:bg-blue-500 transition-all duration-200 cursor-pointer disabled:opacity-60 disabled:cursor-wait shadow-md hover:shadow-lg select-none border-blue-400 border-b-4 active:border-b-0 active:translate-y-1"
       >
-        <span className="text-white font-bold font-display text-base sm:text-lg md:text-2xl text-center">
+        <span className="text-white text-[20px] font-bold font-display text-base sm:text-lg md:text-2xl text-center">
           {scanning ? "Scanning..." : "Add Savings"}
         </span>
       </button>
       <input ref={fileInput} type="file" accept="image/*" onChange={handleUpload} className="hidden" />
 
       <div className="flex-1 flex flex-col gap-3 sm:gap-4 justify-center">
-        <div className="flex-1 flex items-center justify-center rounded-xl p-4 sm:p-6 bg-[#537D8D] hover:bg-blue-500 active:scale-95 transition-all duration-200 cursor-pointer shadow-md hover:shadow-lg select-none">
+        <div className="flex-1 flex items-center justify-center rounded-xl p-4 sm:p-6 bg-[#537D8D] hover:bg-blue-500 transition-all duration-200 cursor-pointer shadow-md hover:shadow-lg select-none hover:border-blue-400 border-black-800 border-b-4 active:border-b-0 active:translate-y-1">
           <Link to="/savings/history" className="text-white text-[20px] font-bold font-display text-sm sm:text-base md:text-lg text-center">
-            See saving history
+            History
           </Link>
         </div>
 
-        <div className="flex-1 flex items-center justify-center rounded-xl p-4 sm:p-6 bg-[#ff7a55] hover:bg-blue-500 active:scale-95 transition-all duration-200 cursor-pointer shadow-md hover:shadow-lg select-none">
+        <div className="flex-1 flex items-center justify-center rounded-xl p-4 sm:p-6 bg-[#ff7a55] hover:bg-blue-500 transition-all duration-200 cursor-pointer shadow-md hover:shadow-lg select-none hover:border-blue-400 border-amber-600 border-b-4 active:border-b-0 active:translate-y-1">
           <h2 className="text-white font-bold font-display text-sm sm:text-base md:text-lg text-center">
             Streaks: 20d 🔥
           </h2>

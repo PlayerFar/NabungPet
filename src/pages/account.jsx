@@ -1,46 +1,48 @@
-/*Account Pages*/
+import { Link } from "react-router-dom";
+import { History, ChartColumn, CircleHelp, Settings, User } from "lucide-react";
 
-import { useState } from "react";
-import LineVer, { BarVer } from "./../components/chart"
-import Pet from "./../assets/pet0.png"
+const menu = [
+  { title: "History", to: "/savings/history", icon: History },
+  { title: "Statistics", to: "/account/graph", icon: ChartColumn },
+  { title: "FAQ", to: "/faq", icon: CircleHelp },
+  { title: "Settings", to: "/settings", icon: Settings },
+];
 
+/* NEED BACKEND CONNECT */
+const sampleUser = { name: "FAreed", petName: "Raju", exp: 1250 };
 
-export default function Account() {
-   
-   const [currentChart, setCurrentChart] = useState("line");
-   
-   function ChangeChart() {
-      if (currentChart === "line") {
-         setCurrentChart("bar");
-      } else if (currentChart === "bar") {
-         setCurrentChart("line");
-      }
-   }
+export default function Account({ user = sampleUser }) {
+  return (
+    <div className="w-full min-h-dvh bg-gray-100 pb-24">
+      <main className="w-full max-w-md mx-auto p-4 flex flex-col gap-4">
+        <section className="flex items-center gap-4 bg-white border-2 border-[#537D8D] rounded-2xl shadow-sm p-4">
+          <div className="w-16 h-16 shrink-0 rounded-full bg-green-100 flex items-center justify-center">
+            <User aria-hidden="true" className="w-8 h-8 text-[#537D8D]" />
+          </div>
+          
+          <div className="flex-1 min-w-0">
+            <h1 className="text-xl font-display font-bold truncate">{user.name}</h1>
+            <p className="text-sm text-gray-500 truncate">Pet: {user.petName}</p>
+          </div>
+          <p className="shrink-0 rounded-full bg-orange-100 px-3 py-1 text-sm font-bold text-orange-700">
+            {user.exp} EXP
+          </p>
+        </section>
 
-   return (
-        <>
-            <div key={currentChart} style={{ width: "100%", height: 300, padding: "50px 4px 20px 4px" }} className="flex flex-row align-center justify-center bg-green-400">
-              {currentChart === "line" ? ( <LineVer width="80%" height="100%" /> ) : ( <BarVer width="80%" height="100%" /> )}
-            </div>
-            <div className="w-full h-50 bg-gradient-to-b from-green-400 to-gray-100">
-               <section className="px-3 grid grid-cols-2 gap-4 md:grid-cols-1 md:gap-6">
-                 <div className=" border-2 border-[#537D8D] bg-white rounded-2xl shadow-sm p-4 md:p-6">
-                   <strong className="text-2xl md:text-4xl">16 Hari</strong>
-                   <p className="text-sm md:text-lg text-gray-500">Total: 2.000.000</p>
-                 </div>
-                 <div className="border-2 border-[#537D8D] relative bg-white rounded-2xl shadow-sm p-4 md:p-6">
+        <nav className="grid grid-cols-2 gap-4">
+          {menu.map(({ title, to, icon: Icon }) => (
+            <Link
+              key={to}
+              to={to}
+              className="aspect-square flex flex-col items-center justify-center gap-3 bg-white border-2 border-[#537D8D] rounded-2xl shadow-sm p-3 text-center active:scale-95 transition-transform"
+            >
+              <Icon aria-hidden="true" className="w-7 h-7 text-[#537D8D]" />
+              <h1 className="text-[18px] font-display font-semibold">{title}</h1>
+            </Link>
+          ))}
+        </nav>
 
-                  <img src={Pet} className="absolute top-10 right-3 w-10 h-10 rounded-full object-cover" />
-                   <p className="text-sm md:text-lg">Pet - Raju Gay (Snivy)</p>
-
-                 </div>
-               </section>               
-            </div>
-
-
-            <button  type="button" onClick={() => ChangeChart()} aria-label="Add" className="fixed top-6 right-6 w-14 h-14 rounded-full bg-green-600 text-white text-2xl shadow-lg flex items-center justify-center hover:bg-green-700 active:scale-95 transition z-50">
-              +
-            </button>
-        </> 
-        )
+        <p className="text-gray-400">Made by <a href="https://github.com/PlayerFar/NabungPet" target="_blank" className="font-display text-[#38bef8]">ORIGIN5</a></p>      </main>
+    </div>
+  );
 }
