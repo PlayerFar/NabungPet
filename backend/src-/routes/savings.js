@@ -148,13 +148,13 @@ router.delete("/:id", authMiddleware, async (req, res) => {
     }
 });
 
-// tambahkan uang sekaligus catat riwayat transaksi
+// Tambahkan uang sekaligus catat riwayat transaksi
 router.post("/:id/transactions", authMiddleware, async (req, res) => {
     try {
         const savingsId = req.params.id;
         const { amount } = req.body;
 
-        // Cek nominal yang dimasukkan
+        // Validasi nominal
         if (!Number.isSafeInteger(amount) || amount <= 0) {
             return res.status(400).json({
                 message: "Nominal harus berupa angka lebih dari 0."
@@ -163,7 +163,7 @@ router.post("/:id/transactions", authMiddleware, async (req, res) => {
 
         const supabase = getUserSupabase(req.accessToken);
 
-        // Jalankan fungsi transaksi di database
+        // Simpan transaksi tabungan
         const { data, error } = await supabase.rpc(
             "add_savings_transaction",
             {
@@ -174,7 +174,18 @@ router.post("/:id/transactions", authMiddleware, async (req, res) => {
 
         if (error) throw error;
 
-        res.status(201).json(data);
+        // Perbarui progress misi
+        const { data: missionResult, error: missionError } =
+            await supabase.rpc("increment_saving_missions");
+
+        // Kirim respons
+        res.status(201).json({
+            ...data,
+            mission_progress: missionError ? null : missionResult,
+            mission_warning: missionError
+                ? missionError.message
+                : null
+        });
 
     } catch (error) {
         res.status(500).json({
@@ -207,5 +218,6 @@ router.get("/:id/transactions", authMiddleware, async (req, res) => {
         });
     }
 });
+
 
 module.exports = router;

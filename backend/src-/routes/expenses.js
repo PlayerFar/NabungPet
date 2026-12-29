@@ -64,6 +64,7 @@ router.post("/", authMiddleware, async (req, res) => {
 
         const supabase = getUserSupabase(req.accessToken);
 
+        // Simpan pengeluaran
         const { data, error } = await supabase
             .from("expenses")
             .insert({
@@ -78,9 +79,17 @@ router.post("/", authMiddleware, async (req, res) => {
 
         if (error) throw error;
 
+        // Update progress misi
+        const { data: missionResult, error: missionError } =
+            await supabase.rpc("increment_expense_missions");
+
         res.status(201).json({
             message: "Pengeluaran berhasil dicatat!",
-            data
+            data,
+            mission_progress: missionError ? null : missionResult,
+            mission_warning: missionError
+                ? missionError.message
+                : null
         });
 
     } catch (error) {

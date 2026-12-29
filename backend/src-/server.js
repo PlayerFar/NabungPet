@@ -7,6 +7,7 @@ const authRoutes = require("./routes/auth");
 const savingsRoutes = require("./routes/savings");
 const expensesRoutes = require("./routes/expenses");
 const activitiesRoutes = require("./routes/activities");
+const missionsRoutes = require("./routes/missions");
 
 // siapin aplikasi
 const app = express();
@@ -27,6 +28,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/savings", savingsRoutes);
 app.use("/api/expenses", expensesRoutes);
 app.use("/api/activities", activitiesRoutes);
+app.use("/api/missions", missionsRoutes);
 
 // cek backend
 app.get("/", (req, res) => {
