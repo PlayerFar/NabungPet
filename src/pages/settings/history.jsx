@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff } from "lucide-react";
+import Header from "../../components/header";
 
 const rupiah = (n) => `Rp. ${n.toLocaleString("id-ID")}`;
 const sorts = ["Newest", "Oldest", "Biggest"];
@@ -34,12 +35,7 @@ export default function History() {
 
     return (
         <div className="pb-24">
-        <div className="flex items-center gap-2 px-5 pt-5">
-          <button type="button" onClick={() => navigate(-1)} aria-label="Back" className="p-2 -ml-2 text-[#537D8D] cursor-pointer">
-            <ArrowLeft className="w-6 h-6" />
-          </button>
-          <h1 className="font-display font-bold text-xl text-[#537D8D]">Saving History</h1>
-        </div>
+        <Header pageName="History" />
 
         <div className="rounded-xl shadow-lg p-4 m-5 border-2 border-[#537D8D] bg-white flex items-center justify-between gap-2">
             <h2 className="font-sans font-semibold p-2 text-xl">Total Savings: {hidden ? "Rp. ••••••" : rupiah(totalSavings)}</h2>

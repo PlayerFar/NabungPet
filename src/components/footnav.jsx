@@ -1,18 +1,18 @@
 /* Fixed footer navigation */
 import { NavLink } from "react-router-dom";
-import { House, Target, PiggyBank, Gift, User } from "lucide-react";
+import { House, Target, BadgeDollarSign, Gift, User } from "lucide-react";
 
 const items = [
   { to: "/", label: "Home", icon: House },
   { to: "/mission", label: "Quest", icon: Target },
-  { to: "/savings", label: "Saving", icon: PiggyBank, main: true },
+  { to: "/savings", label: "Saving", icon: BadgeDollarSign, main: true },
   { to: "/rewards", label: "Rewards", icon: Gift },
   { to: "/account", label: "Account", icon: User },
 ];
 
 export default function Footnav() {
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-white border-t pb-[env(safe-area-inset-bottom)]">
+    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-white pb-[env(safe-area-inset-bottom)]">
       <ul className="flex w-full max-w-2xl mx-auto items-center justify-around px-2">
         {items.map(({ to, label, icon: Icon, main }) => (
           <li key={to}>

@@ -41,8 +41,8 @@ export default function Auth() {
 
     return (
         <>
-        <div className="bg-slate-50 sm:p-20 sm:m-3 lg:p-15 lg:m-20">
-            <form onSubmit={handleSubmit} className="flex flex-col align-center justify-center bg-white rounded-xl m-5">
+        <div className="sm:p-20 sm:m-3 lg:p-15 lg:m-20">
+            <form onSubmit={handleSubmit} className="flex flex-col align-center justify-center rounded-xl m-5">
                 <h1 className="text-[#537d8d] m-2 p-2 text-3xl font-bold font-display transition-all duration-300">{(isLogin === true) ? "Welcome Back!" : "Hello Richy"}</h1>
                 <div className={`grid transition-all duration-300 ease-in-out ${!isLogin ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
                     <div className="overflow-hidden">
@@ -61,7 +61,7 @@ export default function Auth() {
                     </div>
                 </div>
 
-                <button className="bg-[#38bef8] hover:bg-blue-500 text-white font-display font-bold w-1/2 md:w-1/2 lg:w-1/3 mx-auto p-2 mb-10 rounded-xl shadow-xl transition-all duration-300">{(isLogin === true) ? "Login" : "Register"}</button>
+                <button className="bg-[#38bef8] hover:bg-blue-500 text-white font-display font-bold w-1/2 md:w-1/2 lg:w-1/3 mx-auto p-2 mb-10 rounded-xl shadow-xl transition-all duration-300 border-b-4 border-blue-400 active:border-b-0 active:translate-y-1 active:scale-[0.98]">{(isLogin === true) ? "Login" : "Register"}</button>
 
                 {(isLogin === true) ? <p className="font-display">I dind't have account, <button type="button" onClick={ChangeForm} className="text-blue-400">Register</button></p> : <p className="font-display">I'd have an account, <button type="button" onClick={ChangeForm} className="text-blue-400">Login</button></p>}
             </form>

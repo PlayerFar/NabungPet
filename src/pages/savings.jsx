@@ -73,7 +73,7 @@ export default function Savings() {
 
       <div className="flex-1 flex flex-col gap-3 sm:gap-4 justify-center">
         <div className="flex-1 flex items-center justify-center rounded-xl p-4 sm:p-6 bg-[#537D8D] hover:bg-blue-500 transition-all duration-200 cursor-pointer shadow-md hover:shadow-lg select-none hover:border-blue-400 border-black-800 border-b-4 active:border-b-0 active:translate-y-1">
-          <Link to="/savings/history" className="text-white text-[20px] font-bold font-display text-sm sm:text-base md:text-lg text-center">
+          <Link to="/account/history" className="text-white text-[20px] font-bold font-display text-sm sm:text-base md:text-lg text-center">
             History
           </Link>
         </div>
