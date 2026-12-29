@@ -6,6 +6,7 @@ const cors = require("cors");
 const authRoutes = require("./routes/auth");
 const savingsRoutes = require("./routes/savings");
 const expensesRoutes = require("./routes/expenses");
+const activitiesRoutes = require("./routes/activities");
 
 // siapin aplikasi
 const app = express();
@@ -25,6 +26,7 @@ app.use(express.json());
 app.use("/api/auth", authRoutes);
 app.use("/api/savings", savingsRoutes);
 app.use("/api/expenses", expensesRoutes);
+app.use("/api/activities", activitiesRoutes);
 
 // cek backend
 app.get("/", (req, res) => {
