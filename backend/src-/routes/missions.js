@@ -133,4 +133,71 @@ router.get("/progress", authMiddleware, async (req, res) => {
     }
 });
 
+
+
+router.post("/answers", authMiddleware, async (req, res) => {
+    try {
+        const supabase = getUserSupabase(req.accessToken);
+        const { user_mission_id, answer } = req.body;
+
+        // Validasi input
+        if (!user_mission_id || !answer || !answer.trim()) {
+            return res.status(400).json({
+                message: "ID misi dan catatan wajib diisi."
+            });
+        }
+
+        if (answer.trim().length > 5000) {
+            return res.status(400).json({
+                message: "Catatan maksimal 5000 karakter."
+            });
+        }
+
+        // Simpan jawaban, selesaikan misi, dan berikan EXP
+        const { data, error } = await supabase.rpc(
+            "submit_daily_mission_answer",
+            {
+                p_user_mission_id: user_mission_id,
+                p_answer: answer.trim()
+            }
+        );
+
+        if (error) throw error;
+
+        res.status(200).json(data);
+
+    } catch (error) {
+        console.error("Submit mission answer error:", error);
+
+        res.status(500).json({
+            message: error.message
+        });
+    }
+});
+
+
+
+// Ambil semua catatan misi milik user
+router.get("/answers", authMiddleware, async (req, res) => {
+    try {
+        const supabase = getUserSupabase(req.accessToken);
+
+        const { data, error } = await supabase
+            .from("mission_answers")
+            .select("*")
+            .eq("user_id", req.user.id)
+            .order("submitted_at", { ascending: false });
+
+        if (error) throw error;
+
+        res.json(data);
+
+    } catch (error) {
+        res.status(500).json({
+            message: error.message
+        });
+    }
+});
+
+
 module.exports = router;
