@@ -5,6 +5,7 @@ import Field from "../components/field";
 import Footnav from "../components/footnav";
 import { PetStat } from "./rewards";
 import { getDailyMissions, loadAnswers } from "./lib/mission"
+import ClickSound from "./lib/soundEffect";
 
 /* NEED BACKEND CONNECT */
 const history = [
@@ -40,7 +41,7 @@ export default function HomePage() {
           </ul>
         </section>
 
-        <Link to="/savings" className="w-full rounded-xl border-b-4 border-blue-400 bg-[#38bef8] py-3 text-center text-lg font-bold text-white active:translate-y-1 active:border-b-0">
+        <Link to="/savings" onClick={ClickSound} className="w-full rounded-xl border-b-4 border-blue-400 bg-[#38bef8] py-3 text-center text-lg font-bold text-white active:translate-y-1 active:border-b-0">
           Add Savings
         </Link>
 

@@ -70,7 +70,7 @@ export default function AboutUs() {
           <div className="flex items-center justify-between gap-3">
             <div>
               <p className="text-gray-600">Rajwa Daniswara</p>
-              <p className="text-xs text-gray-400">Business Related Issue</p>
+              <p className="text-xs text-gray-400">Business Analyst</p>
             </div>
             <a href="https://instagram.com/diaryraju" target="_blank" rel="noopener noreferrer" className="text-[#38bef8]">@diaryraju</a>
           </div>

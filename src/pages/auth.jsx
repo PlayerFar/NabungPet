@@ -1,4 +1,5 @@
 import { useState } from "react"
+import ClickSound from "./lib/soundEffect";
 
 export default function Auth() {
 
@@ -61,7 +62,7 @@ export default function Auth() {
                     </div>
                 </div>
 
-                <button className="bg-[#38bef8] hover:bg-blue-500 text-white font-display font-bold w-1/2 md:w-1/2 lg:w-1/3 mx-auto p-2 mb-10 rounded-xl shadow-xl transition-all duration-300 border-b-4 border-blue-400 active:border-b-0 active:translate-y-1 active:scale-[0.98]">{(isLogin === true) ? "Login" : "Register"}</button>
+                <button onClick={ClickSound} className="bg-[#38bef8] hover:bg-blue-500 text-white font-display font-bold w-1/2 md:w-1/2 lg:w-1/3 mx-auto p-2 mb-10 rounded-xl shadow-xl transition-all duration-300 border-b-4 border-blue-400 active:border-b-0 active:translate-y-1 active:scale-[0.98]">{(isLogin === true) ? "Login" : "Register"}</button>
 
                 {(isLogin === true) ? <p className="font-display">I dind't have account, <button type="button" onClick={ChangeForm} className="text-blue-400">Register</button></p> : <p className="font-display">I'd have an account, <button type="button" onClick={ChangeForm} className="text-blue-400">Login</button></p>}
             </form>
