@@ -42,6 +42,7 @@ export default function Graph() {
         </section>
       </main>
 
+      {/*Changing graph button*/}
       <button
         type="button"
         onClick={() => {setCurrentChart(isLine ? "bar" : "line"), {ClickSound}}}

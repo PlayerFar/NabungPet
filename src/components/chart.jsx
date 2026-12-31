@@ -1,6 +1,6 @@
 import { LineChart, Line, BarChart,PieChart, Pie, XAxis, YAxis, Bar, CartesianGrid, Tooltip, Legend,ResponsiveContainer } from "recharts"
 
-/*Data masih karangan, diubah menunggu backend*/
+/*Dummy Data, NEED CONNECT TO SUPABASE*/
    const data = [
       { month: 'jan', income: 200, outcome: 100 },
       { month: 'feb', income: 100, outcome: 50 },
@@ -8,6 +8,7 @@ import { LineChart, Line, BarChart,PieChart, Pie, XAxis, YAxis, Bar, CartesianGr
       { month: 'apr', income: 500, outcome: 100 },
    ]; 
 
+   {/*Line Chart Funct*/}
 export default function LineVer({width, height}) {   
 
    return (
@@ -25,6 +26,7 @@ export default function LineVer({width, height}) {
    )
 }
 
+   {/*Bar Chart Funct*/}
 export function BarVer ({width, height}) {
     return (
         <>
@@ -43,6 +45,7 @@ export function BarVer ({width, height}) {
     )
 }
 
+   {/*Bar Chart Funct: NOT FINISHED*/}
 export function PieVer ({width = "100%", height = "100%"}) {
     return (
         <>

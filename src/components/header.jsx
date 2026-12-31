@@ -2,7 +2,7 @@ import { ArrowLeft } from "lucide-react"
 import { useNavigate } from "react-router-dom"
 import { FootNavSound } from "../pages/lib/soundEffect";
 
-
+{/*Header func (the one that have back arrow on it)*/}
 export default function Header({pageName}) {
   const navigate = useNavigate();
     return (

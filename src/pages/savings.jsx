@@ -29,7 +29,7 @@ export default function Savings() {
 
   async function handleUpload(e) {
     const file = e.target.files[0];
-    e.target.value = ""; // lets you pick the same file again
+    e.target.value = "";
     if (!file) return;
 
     setScanning(true);

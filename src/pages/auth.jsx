@@ -1,73 +1,204 @@
-import { useState } from "react"
+import { useState } from "react";
 import ClickSound from "./lib/soundEffect";
+import { useNavigate } from "react-router-dom";
 
-export default function Auth() {
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
 
-    const [isLogin, setIsLogin] = useState(false);
+export default function Auth({ onAuthSuccess }) {
+  const navigate = useNavigate();
+  const [isLogin, setIsLogin] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
+  const [infoMsg, setInfoMsg] = useState("");
 
-    function ChangeForm() {
-        setIsLogin(!isLogin);
-    }
+  const [formData, setFormData] = useState({
+    username: "",
+    email: "",
+    password: "",
+    repeatPwd: "",
+  });
 
-    const [formData, setFormData] = useState({
-        username: "",
-        email: "",
-        password: "",
-        repeatPwd: ""
-    });
+  function ChangeForm() {
+    setIsLogin((prev) => !prev);
+    setErrorMsg("");
+    setInfoMsg("");
+  }
 
-    function handleChange(e) {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });}
+  function handleChange(e) {
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  }
 
-    function handleSubmit(e) {
-    e.preventDefault(); // Stops the page from refreshing
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setErrorMsg("");
+    setInfoMsg("");
 
-        if (!isLogin) {
-        if (formData.password !== formData.repeatPwd) {
-          alert("Passwords do not match!");
-          return;
-        }
-        console.log("Registering:", formData);
-      } else {
-        console.log("Logging in:", {
-          email: formData.email,
-          password: formData.password,
-        });
+    const email = formData.email.trim();
+    const password = formData.password;
+
+    if (!isLogin) {
+      if (!formData.username.trim()) {
+        setErrorMsg("Username wajib diisi.");
+        return;
+      }
+      if (password.length < 8) {
+        setErrorMsg("Password minimal 8 karakter.");
+        return;
+      }
+      if (password !== formData.repeatPwd) {
+        setErrorMsg("Password tidak cocok.");
+        return;
       }
     }
 
+    setLoading(true);
 
-    return (
-        <>
-        <div className="sm:p-20 sm:m-3 lg:p-15 lg:m-20">
-            <form onSubmit={handleSubmit} className="flex flex-col align-center justify-center rounded-xl m-5">
-                <h1 className="text-[#537d8d] m-2 p-2 text-3xl font-bold font-display transition-all duration-300">{(isLogin === true) ? "Welcome Back!" : "Hello Richy"}</h1>
-                <div className={`grid transition-all duration-300 ease-in-out ${!isLogin ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
-                    <div className="overflow-hidden">
-                        <input type="text" name="username" placeholder="Username" value={formData.username} onChange={handleChange}
-                        className="w-[calc(100%-2.5rem)] m-5 p-2 mt-0 font-display rounded-xl bg-gray-50 border border-gray-300"></input>
-                    </div> 
-                </div>
-                <input type="email" name="email" value={formData.email} onChange={handleChange}
-                 placeholder="E-Mail" className="m-5 p-2 mt-0 font-display rounded-xl bg-gray-50 border border-gray-300"></input> 
-                <input type="password" name="password" value={formData.password} onChange={handleChange}
-                 placeholder="Password" className="m-5 p-2 mt-0 font-display rounded-xl bg-gray-50 border border-gray-300"></input>
-                <div className={`grid transition-all duration-300 ease-in-out ${!isLogin ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
-                    <div className="overflow-hidden">
-                        <input type="password" name="repeatPwd" placeholder="Repeat Password" value={formData.repeatPwd} onChange={handleChange}
-                         className="w-[calc(100%-2.5rem)] m-5 p-2 mt-0 font-display rounded-xl bg-gray-50 border border-gray-300"></input>
-                    </div>
-                </div>
+    try {
+      const endpoint = isLogin ? "/api/auth/login" : "/api/auth/register";
+      const payload = isLogin
+        ? { email, password }
+        : { username: formData.username.trim(), email, password };
 
-                <button onClick={ClickSound} className="bg-[#38bef8] hover:bg-blue-500 text-white font-display font-bold w-1/2 md:w-1/2 lg:w-1/3 mx-auto p-2 mb-10 rounded-xl shadow-xl transition-all duration-300 border-b-4 border-blue-400 active:border-b-0 active:translate-y-1 active:scale-[0.98]">{(isLogin === true) ? "Login" : "Register"}</button>
+      const res = await fetch(`${API_URL}${endpoint}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
 
-                {(isLogin === true) ? <p className="font-display">I dind't have account, <button type="button" onClick={ChangeForm} className="text-blue-400">Register</button></p> : <p className="font-display">I'd have an account, <button type="button" onClick={ChangeForm} className="text-blue-400">Login</button></p>}
-            </form>
+      const data = await res.json();
 
+      if (!res.ok) {
+        setErrorMsg(data.message || "Autentikasi gagal.");
+        return;
+      }
+
+      if (data.session?.access_token) {
+        localStorage.setItem("access_token", data.session.access_token);
+        localStorage.setItem("refresh_token", data.session.refresh_token);
+        onAuthSuccess?.(data);
+        navigate("/", {replace: true})
+      } else {
+        setInfoMsg(data.message || "Registrasi berhasil. Cek email untuk verifikasi.");
+      }
+    } catch {
+      setErrorMsg("Gagal terhubung ke server.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <div className="sm:p-20 sm:m-3 lg:p-15 lg:m-20">
+      <form
+        onSubmit={handleSubmit}
+        className="flex flex-col align-center justify-center rounded-xl m-5"
+      >
+        <h1 className="text-[#537d8d] m-2 p-2 text-3xl font-bold font-display transition-all duration-300">
+          {isLogin ? "Welcome Back!" : "Hello Richy"}
+        </h1>
+
+        <div
+          className={`grid transition-all duration-300 ease-in-out ${
+            !isLogin ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+          }`}
+        >
+          <div className="overflow-hidden">
+            <input
+              type="text"
+              name="username"
+              placeholder="Username"
+              required={!isLogin}
+              disabled={isLogin || loading}
+              value={formData.username}
+              onChange={handleChange}
+              className="w-[calc(100%-2.5rem)] m-5 p-2 mt-0 font-display rounded-xl bg-gray-50 border border-gray-300"
+            />
+          </div>
         </div>
-        </>
-    )
+
+        <input
+          type="email"
+          name="email"
+          value={formData.email}
+          onChange={handleChange}
+          required
+          disabled={loading}
+          placeholder="E-Mail"
+          className="m-5 p-2 mt-0 font-display rounded-xl bg-gray-50 border border-gray-300"
+        />
+
+        <input
+          type="password"
+          name="password"
+          value={formData.password}
+          onChange={handleChange}
+          required
+          minLength={8}
+          disabled={loading}
+          placeholder="Password"
+          className="m-5 p-2 mt-0 font-display rounded-xl bg-gray-50 border border-gray-300"
+        />
+
+        <div
+          className={`grid transition-all duration-300 ease-in-out ${
+            !isLogin ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+          }`}
+        >
+          <div className="overflow-hidden">
+            <input
+              type="password"
+              name="repeatPwd"
+              placeholder="Repeat Password"
+              required={!isLogin}
+              disabled={isLogin || loading}
+              value={formData.repeatPwd}
+              onChange={handleChange}
+              className="w-[calc(100%-2.5rem)] m-5 p-2 mt-0 font-display rounded-xl bg-gray-50 border border-gray-300"
+            />
+          </div>
+        </div>
+
+        {errorMsg && (
+          <p className="mx-5 mb-4 rounded-xl border border-red-300 bg-red-50 px-3 py-2 mb-3 text-sm font-display text-red-700">
+            {errorMsg}
+          </p>
+        )}
+
+        {infoMsg && (
+          <p className="mx-5 mb-4 rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-2 mb-3 text-sm font-display text-emerald-700">
+            {infoMsg}
+          </p>
+        )}
+
+        <button
+          type="submit"
+          disabled={loading}
+          onClick={ClickSound}
+          className="bg-[#38bef8] hover:bg-blue-500 disabled:opacity-60 text-white font-display font-bold w-1/2 md:w-1/2 lg:w-1/3 mx-auto p-2 mb-10 rounded-xl shadow-xl transition-all duration-300 border-b-4 border-blue-400 active:border-b-0 active:translate-y-1 active:scale-[0.98]"
+        >
+          {loading ? "Please wait..." : isLogin ? "Login" : "Register"}
+        </button>
+
+        {isLogin ? (
+          <p className="font-display">
+            I didn&apos;t have an account,{" "}
+            <button type="button" onClick={ChangeForm} className="text-blue-400">
+              Register
+            </button>
+          </p>
+        ) : (
+          <p className="font-display">
+            I&apos;d have an account,{" "}
+            <button type="button" onClick={ChangeForm} className="text-blue-400">
+              Login
+            </button>
+          </p>
+        )}
+      </form>
+    </div>
+  );
 }

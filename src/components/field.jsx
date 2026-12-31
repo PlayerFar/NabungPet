@@ -14,7 +14,7 @@ function ChangeBg() {
     } else if (userHour >= 15  && userHour < 18) {
         return bgAfternoon;
     } else {
-        return bgMorning;
+        return bgNight;
     };
 }
 
