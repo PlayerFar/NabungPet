@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import Header from "../../components/header";
+import ClickSound from "../lib/soundEffect";
 
 const faqs = [
   { id: 1, q: "Gimana cara nambah tabungan?", a: "Buka halaman Saving, tekan Add Savings, lalu upload foto buktinya." },
@@ -45,7 +46,7 @@ export default function Faq() {
         ))}
       </ul>
 
-        <div className="mx-4 mt-6 rounded-2xl border-2 border-[#537D8D] bg-white p-4 text-center shadow-sm font-display">
+        <div onClick={ClickSound} className="mx-4 mt-6 rounded-2xl border-2 border-[#537D8D] bg-white p-4 text-center shadow-sm font-display">
           <p className="text-sm text-gray-600">
             Masih ada pertanyaan yang belum terjawab? Hubungi kami di sini:</p>
           <a href="https://github.com/PlayerFar/NabungPet" target="_blank" className="mt-3 inline-flex items-center gap-2 rounded-xl border-b-4 border-blue-400 bg-[#38bef8] px-6 py-2 font-bold text-white border-b-2 border-blue-500 active:border-b-0 active:translate-y-1 active:border-b-0">

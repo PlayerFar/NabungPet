@@ -1,6 +1,7 @@
 /* Fixed footer navigation */
 import { NavLink } from "react-router-dom";
 import { House, Target, BadgeDollarSign, Gift, User } from "lucide-react";
+import { FootNavSound } from "../pages/lib/soundEffect";
 
 const items = [
   { to: "/", label: "Home", icon: House },
@@ -16,11 +17,7 @@ export default function Footnav() {
       <ul className="flex w-full max-w-2xl mx-auto items-center justify-around px-2">
         {items.map(({ to, label, icon: Icon, main }) => (
           <li key={to}>
-            <NavLink
-              to={to}
-              end={to === "/"}
-              aria-label={label}
-              title={label}
+            <NavLink to={to} end={to === "/"} aria-label={label} title={label} onClick={main ? FootNavSound : null}
               className={({ isActive }) =>
                 main
                   ? `-mt-5 flex w-14 h-14 items-center justify-center rounded-full border-4 border-white text-white shadow-md ${

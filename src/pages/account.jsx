@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { History, ChartColumn, CircleHelp, Info, Target, User, ChevronRight } from "lucide-react";
+import { FootNavSound } from "./lib/soundEffect";
 
 const menu = [
   { title: "History", to: "/account/history", icon: History },
@@ -22,7 +23,7 @@ export default function Account({ user = sampleUser }) {
       <main className="w-full max-w-md mx-auto p-4 flex flex-col gap-4">
 
         {/*Profile Setting Div*/}
-        <Link to="/account/profile" aria-label="Edit profile" className="flex items-center gap-4 bg-white border-2 border-[#537D8D] rounded-2xl shadow-sm p-4 active:scale-[0.98] transition">
+        <Link onClick={FootNavSound} to="/account/profile" aria-label="Edit profile" className="flex items-center gap-4 bg-white border-2 border-[#537D8D] rounded-2xl shadow-sm p-4 active:scale-[0.98] transition">
           <div className="w-16 h-16 shrink-0 rounded-full bg-green-100 flex items-center justify-center">
             <User aria-hidden="true" className="w-8 h-8 text-[#537D8D]" />
           </div>
@@ -37,7 +38,7 @@ export default function Account({ user = sampleUser }) {
         </Link>
 
         {/*The four div*/}
-        <nav className="grid grid-cols-2 gap-4">
+        <nav onClick={FootNavSound} className="grid grid-cols-2 gap-4">
           {menu.map(({ title, to, icon: Icon }) => (
             <Link
               key={to}

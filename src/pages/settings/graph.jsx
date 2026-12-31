@@ -7,6 +7,7 @@ import LineVer, { BarVer } from "./../../components/chart";
 
 import Pet from "./../../assets/pet0.png";
 import Header from "../../components/header";
+import ClickSound from "../lib/soundEffect";
 
 const card = "border-2 border-[#537D8D] bg-white rounded-2xl shadow-sm p-4";
 
@@ -41,9 +42,10 @@ export default function Graph() {
         </section>
       </main>
 
+      {/*Changing graph button*/}
       <button
         type="button"
-        onClick={() => setCurrentChart(isLine ? "bar" : "line")}
+        onClick={() => {setCurrentChart(isLine ? "bar" : "line"), {ClickSound}}}
         aria-label={isLine ? "Show bar chart" : "Show line chart"}
         className="fixed top-12 right-6 z-50 w-14 h-14 rounded-full bg-[#ff7a55] text-white shadow-lg flex items-center justify-center hover:bg-orange-700 active:scale-95 transition"
       >

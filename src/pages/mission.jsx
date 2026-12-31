@@ -1,6 +1,7 @@
 /* Mission page */
 import { useState, useEffect } from "react";
 import { Check, ChevronRight, Trophy } from "lucide-react";
+import ClickSound from "./lib/soundEffect";
 
 const dailyPool = [
   "Gimana kondisi keuangan kamu hari ini?",
@@ -181,10 +182,10 @@ export default function Mission({ count = 16, todayDone = false, loginDays = 12,
               className="mt-3 w-full rounded-xl border-2 border-gray-200 p-3 focus:border-[#537D8D] focus:outline-none"
             />
             <div className="mt-3 flex gap-3">
-              <button type="button" onClick={() => setActive(null)} className="flex-1 rounded-xl bg-gray-100 border-b-4 border-gray-300 py-3 font-bold text-gray-600 cursor-pointer active:border-b-0 active:translate-y-1">
+              <button type="button" onClick={() => {setActive(null); ClickSound()}} className="flex-1 rounded-xl bg-gray-100 border-b-4 border-gray-300 py-3 font-bold text-gray-600 cursor-pointer active:border-b-0 active:translate-y-1">
                 Cancel
               </button>
-              <button type="button" onClick={submit} disabled={!text.trim()} className="flex-1 rounded-xl bg-[#38bef8] border-b-4 border-blue-400 py-3 font-bold text-white cursor-pointer active:border-b-0 active:translate-y-1 disabled:opacity-50">
+              <button type="button" onClick={() => {submit(); ClickSound()}} disabled={!text.trim()} className="flex-1 rounded-xl bg-[#38bef8] border-b-4 border-blue-400 py-3 font-bold text-white cursor-pointer active:border-b-0 active:translate-y-1 disabled:opacity-50">
                 Submit
               </button>
             </div>

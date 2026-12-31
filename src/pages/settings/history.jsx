@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
 import Header from "../../components/header";
+import ClickSound from "../lib/soundEffect";
 
 const rupiah = (n) => `Rp. ${n.toLocaleString("id-ID")}`;
 const sorts = ["Newest", "Oldest", "Biggest"];
@@ -50,7 +51,7 @@ export default function History() {
               key={name}
               type="button"
               aria-pressed={sort === name}
-              onClick={() => setSort(name)}
+              onClick={() => {setSort(name);ClickSound()}}
               className={`rounded-full border-2 border-[#537D8D] px-4 py-1 text-sm font-semibold font-display cursor-pointer transition active:scale-95 ${
                 sort === name ? "bg-[#537D8D] text-white" : "bg-white text-[#537D8D]"
               }`}

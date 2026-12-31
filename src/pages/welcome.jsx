@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom"
 import Pet from "./../assets/pet0.png"
+import ClickSound from "./lib/soundEffect"
 
 export default function Welcome() {
     return (

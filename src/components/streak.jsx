@@ -8,6 +8,7 @@ export function TookDate() {
     )
 }
 
+{/*Func for calculate the difference between two dates*/}
 export function DateDifference(date1, date2) {
     const first = new Date(date1 + "T00:00:00Z")
     const second = new Date(date2 + "T00:00:00Z")
@@ -30,9 +31,9 @@ export default function Streak() {
             if (difference === 0) {
                 return;
             } else if (difference === 1) {
-                setStreak(prev => prev + 1);
+                setStreak(prev => prev + 1); //if difference between two date login is 1, then the streak add 1
             } else {
-                setStreak(1);
+                setStreak(1); //if difference between two date llogin more than  1, then streak back to 1
             }
         }   
         setUserActive(today);

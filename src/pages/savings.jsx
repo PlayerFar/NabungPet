@@ -2,6 +2,8 @@ import { useState, useRef } from "react";
 import { Link } from "react-router-dom";
 import { PetStat } from "./rewards";
 import { scanBill } from "./lib/scanBill";
+import ClickSound from "./lib/soundEffect";
+import { SavingSound, SavingSoundFail } from "./lib/soundEffect";
 
 export default function Savings() {
 
@@ -27,7 +29,7 @@ export default function Savings() {
 
   async function handleUpload(e) {
     const file = e.target.files[0];
-    e.target.value = ""; // lets you pick the same file again
+    e.target.value = "";
     if (!file) return;
 
     setScanning(true);
@@ -42,9 +44,11 @@ export default function Savings() {
       };
       setHistory((prev) => [newSave, ...prev]); // newest upload on top
       setPopup("success");
+      SavingSound();
     } catch (err) {
       console.error(err);
       setPopup("failed");
+      SavingSoundFail();
     } finally {
       setScanning(false);
     }
@@ -61,7 +65,7 @@ export default function Savings() {
     <section className="bg-white pt-5 flex flex-row gap-3 sm:gap-4 p-3 sm:p-4 w-full max-w-4xl mx-auto font-display items-stretch">
             <button
         type="button"
-        onClick={() => fileInput.current.click()}
+        onClick={() => {fileInput.current.click(), ClickSound()}}
         disabled={scanning}
         className="flex-1 flex items-center justify-center rounded-xl text-[20px] font-display p-4 sm:p-6 min-h-40 sm:min-h-48 bg-[#38bef8] hover:bg-blue-500 transition-all duration-200 cursor-pointer disabled:opacity-60 disabled:cursor-wait shadow-md hover:shadow-lg select-none border-blue-400 border-b-4 active:border-b-0 active:translate-y-1"
       >
@@ -73,7 +77,7 @@ export default function Savings() {
 
       <div className="flex-1 flex flex-col gap-3 sm:gap-4 justify-center">
         <div className="flex-1 flex items-center justify-center rounded-xl p-4 sm:p-6 bg-[#537D8D] hover:bg-blue-500 transition-all duration-200 cursor-pointer shadow-md hover:shadow-lg select-none hover:border-blue-400 border-black-800 border-b-4 active:border-b-0 active:translate-y-1">
-          <Link to="/account/history" className="text-white text-[20px] font-bold font-display text-sm sm:text-base md:text-lg text-center">
+          <Link to="/account/history" onClick={ClickSound} className="text-white text-[20px] font-bold font-display text-sm sm:text-base md:text-lg text-center">
             History
           </Link>
         </div>
@@ -125,9 +129,9 @@ export default function Savings() {
           <button
             type="button"
             autoFocus
-            onClick={() => setPopup(null)}
-            className={`mt-5 w-full rounded-xl p-3 font-bold text-white shadow-md cursor-pointer active:scale-95 transition-all duration-200 hover:bg-blue-500 ${
-              popup === "success" ? "bg-[#38bef8] hover:blue-500" : "bg-[#ff7a55]"
+            onClick={() => {setPopup(null);ClickSound()}}
+            className={`mt-5 w-full rounded-xl p-3 font-bold text-white shadow-md cursor-pointer active:border-b-0 border-b-2 border-gray-200 active:scale-95 transition-all duration-200 ${
+              popup === "success" ? "bg-[#38bef8]" : "bg-[#ff7a55]"
             }`}
           >
             {popup === "success" ? "OK" : "Try again"}
