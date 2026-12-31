@@ -102,11 +102,50 @@ router.get("/", authMiddleware, async (req, res) => {
     }
 });
 
-// Ambil progres misi pengguna
+// Ambil progres misi berdasarkan periode aktif
 router.get("/progress", authMiddleware, async (req, res) => {
     try {
         const supabase = getUserSupabase(req.accessToken);
 
+        // Inisialisasi misi pengguna
+        const { error: initError } = await supabase.rpc(
+            "initialize_user_missions"
+        );
+
+        if (initError) throw initError;
+
+        // Ambil tanggal Indonesia
+        const date = new Intl.DateTimeFormat("en-CA", {
+            timeZone: "Asia/Jakarta",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit"
+        }).format(new Date());
+
+        // Hitung periode mingguan
+        const localDate = new Date(`${date}T00:00:00+07:00`);
+        const day = (localDate.getUTCDay() + 6) % 7;
+
+        localDate.setUTCDate(localDate.getUTCDate() - day + 3);
+
+        const firstThursday = new Date(
+            Date.UTC(localDate.getUTCFullYear(), 0, 4)
+        );
+
+        const firstDay = (firstThursday.getUTCDay() + 6) % 7;
+
+        firstThursday.setUTCDate(
+            firstThursday.getUTCDate() - firstDay + 3
+        );
+
+        const week = 1 + Math.round(
+            (localDate - firstThursday) / (7 * 24 * 60 * 60 * 1000)
+        );
+
+        const weeklyKey =
+            `${localDate.getUTCFullYear()}-W${String(week).padStart(2, "0")}`;
+
+        // Ambil progres periode aktif
         const { data, error } = await supabase
             .from("user_missions")
             .select(`
@@ -120,13 +159,16 @@ router.get("/progress", authMiddleware, async (req, res) => {
                     exp_reward
                 )
             `)
-            .eq("user_id", req.user.id);
+            .eq("user_id", req.user.id)
+            .or(`period_key.eq.${date},period_key.eq.${weeklyKey},period_key.eq.lifetime`);
 
         if (error) throw error;
 
         res.json(data);
 
     } catch (error) {
+        console.error("Get mission progress error:", error);
+
         res.status(500).json({
             message: error.message
         });
@@ -199,5 +241,38 @@ router.get("/answers", authMiddleware, async (req, res) => {
     }
 });
 
+// Klaim reward misi
+router.post("/claim", authMiddleware, async (req, res) => {
+    try {
+        const { user_mission_id } = req.body;
+
+        if (!user_mission_id) {
+            return res.status(400).json({
+                message: "ID progres misi wajib diisi."
+            });
+        }
+
+        const supabase = getUserSupabase(req.accessToken);
+
+        const { data, error } = await supabase.rpc(
+            "claim_mission_reward",
+            {
+                p_user_mission_id: user_mission_id
+            }
+        );
+
+        if (error) throw error;
+
+        res.json({
+            message: "Reward berhasil diklaim!",
+            data
+        });
+
+    } catch (error) {
+        res.status(400).json({
+            message: error.message
+        });
+    }
+});
 
 module.exports = router;
