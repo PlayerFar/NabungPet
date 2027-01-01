@@ -2,6 +2,7 @@ import { useState } from "react";
 import ClickSound from "./lib/soundEffect";
 import { useNavigate } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
+import supabase from "../config/supabase";
 
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
@@ -84,6 +85,12 @@ export default function Auth({ onAuthSuccess }) {
       if (data.session?.access_token) {
         localStorage.setItem("access_token", data.session.access_token);
         localStorage.setItem("refresh_token", data.session.refresh_token);
+
+        await supabase.auth.setSession({
+          access_token: data.session.access_token,
+          refresh_token: data.session.refresh_token,
+        });
+
         onAuthSuccess?.(data);
         navigate("/", {replace: true});
       } else {

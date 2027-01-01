@@ -1,5 +1,6 @@
 import { useState, useRef } from "react";
 import { Link } from "react-router-dom";
+import { useAuth } from "../config/AuthContext";
 import { PetStat } from "./rewards";
 import { scanBill } from "./lib/scanBill";
 import ClickSound from "./lib/soundEffect";
@@ -21,6 +22,7 @@ export default function Savings() {
   ])
 
   const [listOpen, setListOpen] = useState(null);
+  const {streak} = useAuth();
 
   {/*For handling the upload and scan*/}
   const fileInput = useRef(null);
@@ -84,7 +86,7 @@ export default function Savings() {
 
         <div className="flex-1 flex items-center justify-center rounded-xl p-4 sm:p-6 bg-[#ff7a55] hover:bg-blue-500 transition-all duration-200 cursor-pointer shadow-md hover:shadow-lg select-none hover:border-blue-400 border-amber-600 border-b-4 active:border-b-0 active:translate-y-1">
           <h2 className="text-white font-bold font-display text-sm sm:text-base md:text-lg text-center">
-            Streaks: 20d 🔥
+            Streaks: {streak} 🔥
           </h2>
         </div>
       </div>

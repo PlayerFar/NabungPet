@@ -6,6 +6,7 @@ import Footnav from "../components/footnav";
 import { PetStat } from "./rewards";
 import { getDailyMissions, loadAnswers } from "./lib/mission"
 import ClickSound from "./lib/soundEffect";
+import { useAuth } from "../config/AuthContext";
 
 /* NEED BACKEND CONNECT */
 const history = [
@@ -20,6 +21,9 @@ const rupiah = (n) => `Rp. ${n.toLocaleString("id-ID")}`;
 const card = "w-full rounded-2xl border-2 border-[#537D8D] bg-white p-4 shadow-sm";
 
 export default function HomePage() {
+  
+  const {username, petName, streak, exp} = useAuth(); 
+
   const missions = getDailyMissions();
   const answers = loadAnswers();
 
@@ -49,7 +53,7 @@ export default function HomePage() {
           <p className="self-start rounded-full bg-[#ff7a55] px-4 py-1 font-semibold text-white">
             Streak: {streak} 🔥
           </p>
-          <p className="font-bold">Raju</p>
+          <p className="font-display font-bold text-2xl">{petName}</p>
           <PetStat name="Happiness" value={75} color="bg-green-500" />
           <PetStat name="Energy" value={60} color="bg-blue-500" />
         </section>

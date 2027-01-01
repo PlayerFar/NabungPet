@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { History, ChartColumn, CircleHelp, Info, Target, User, ChevronRight } from "lucide-react";
 import { FootNavSound } from "./lib/soundEffect";
-import { UsernameProfile } from "../components/profileElement";
+import { AuthProvider, useAuth } from "../config/AuthContext";
 
 const menu = [
   { title: "History", to: "/account/history", icon: History },
@@ -10,10 +10,11 @@ const menu = [
   { title: "About Us", to: "/account/aboutus", icon: Info },
 ];
 
-/* NEED BACKEND CONNECT */
-const sampleUser = { name: {UsernameProfile}, petName: "Raju", exp: 1250 };
+const sampleUser = { petName: "Raju", exp: 1250 };
 
 export default function Account({ user = sampleUser }) {
+
+  const {username, exp, petName} = useAuth();
   return (
     <>
     <header className="w-full max-w-4xl mx-auto px-4 pt-4">
@@ -29,10 +30,10 @@ export default function Account({ user = sampleUser }) {
             <User aria-hidden="true" className="w-8 h-8 text-[#537D8D]" />
           </div>
           <div className="flex-1 min-w-0">
-            <h1 className="text-xl font-bold truncate">{user.name}</h1>
+            <h1 className="text-xl font-bold truncate">{username}</h1>
             <div className="flex items-center justify-center gap-5">
-              <p className="min-w-0 text-sm text-gray-500 truncate">Pet: {user.petName}</p>
-              <p className="shrink-0 text-sm font-bold text-orange-700">{user.exp} EXP</p>
+              <p className="min-w-0 text-sm text-gray-500 truncate">Pet: {petName}</p>
+              <p className="shrink-0 text-sm font-bold text-orange-700">{exp} EXP</p>
             </div>
           </div>
           <ChevronRight aria-hidden="true" className="w-6 h-6 shrink-0 text-[#537D8D]" />
