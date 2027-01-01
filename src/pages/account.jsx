@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { History, ChartColumn, CircleHelp, Info, Target, User, ChevronRight } from "lucide-react";
 import { FootNavSound } from "./lib/soundEffect";
+import { UsernameProfile } from "../components/profileElement";
 
 const menu = [
   { title: "History", to: "/account/history", icon: History },
@@ -10,7 +11,7 @@ const menu = [
 ];
 
 /* NEED BACKEND CONNECT */
-const sampleUser = { name: "FAreed", petName: "Raju", exp: 1250 };
+const sampleUser = { name: {UsernameProfile}, petName: "Raju", exp: 1250 };
 
 export default function Account({ user = sampleUser }) {
   return (
