@@ -20,6 +20,7 @@ import Profile from './pages/settings/profile'
 import Faq from './pages/settings/faq'
 import AboutUs from './pages/settings/aboutus'
 import SplashScreen from './components/splashScreen'
+import FieldChat from './components/fieldChat'
 
 function AppContents() {
 
@@ -55,6 +56,7 @@ function AppContents() {
             <Route path="/account/faq" element={<Faq />} />
             <Route path="/account/aboutus" element={<AboutUs />} />
             <Route path="/test" element={<Streak />} />
+            <Route path="/test2" element={<FieldChat />} />
             <Route path="/savings" element={<Savings />} />
           </Route>
         </Routes>
